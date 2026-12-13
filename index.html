@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ea">
+<title>삶의 말씀</title>
+<style>
+:root{color-scheme:light;--ink:#173a29;--green:#164f35;--green-deep:#0f3d28;--muted:#5d6d63;--paper:#fffefa;--background:#f3f2ea;--line:#d5dbd0;--line-strong:#2f5a43;--wash:#edf5ec;--gold:#e3a33b;--pill:#f7e1b1;--radius:24px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:480px;margin:0 auto;padding:12px 16px 24px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 14px;gap:16px}
+header strong{font-size:20px;letter-spacing:-.03em}
+main{flex:1;display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line-strong);border-radius:var(--radius);padding:28px 22px 22px;box-shadow:0 18px 40px -28px rgba(23,58,41,.45)}
+main:focus{outline:none}
+h1{font-size:clamp(28px,7.4vw,34px);line-height:1.3;letter-spacing:-.045em;margin:4px 0 20px;word-break:keep-all}
+p{margin:0 0 16px;word-break:keep-all}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b07a1c;outline-offset:3px}
+svg{display:block}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.primary{display:block;width:100%;margin-top:auto;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:18px;font-weight:700;padding:16px;letter-spacing:-.02em;transition:background .15s}
+.primary:not(:disabled):hover{background:var(--green-deep)}
+.spacer{flex:1;min-height:24px}
+.quiet{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:7px 14px 7px 11px;font-size:15px;font-weight:600}
+.quiet svg{width:18px;height:18px}
+.back{align-self:flex-start;display:inline-grid;place-items:center;width:40px;height:40px;margin:-8px 0 14px -8px;border:0;border-radius:12px;background:none;color:var(--green)}
+.back:hover{background:var(--wash)}
+.back svg{width:26px;height:26px}
+
+/* choice cards */
+.choice{position:relative;display:block;width:100%;margin-top:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);padding:16px 56px 16px 18px;text-align:left;font-size:17px;transition:border-color .15s,background .15s}
+.choice:hover{border-color:#9db3a3}
+.choice[aria-pressed="true"]{background:var(--wash);border-color:var(--green)}
+.choice strong{display:block;font-size:19px;letter-spacing:-.02em}
+.choice small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.option::after{content:"";position:absolute;right:18px;top:50%;width:24px;height:24px;margin-top:-12px;border:2px solid #a9b7ad;border-radius:50%}
+.option[aria-pressed="true"]::after,.pick[aria-pressed="true"]::after{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.pick::after{content:"";position:absolute;right:18px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%}
+.pick[aria-pressed="true"]::after{border:0}
+
+/* home */
+.home h1{margin:8px 0 24px}
+.entry{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 18px 22px;margin-top:14px;border-radius:20px}
+.entry .art{width:88px;height:88px;color:var(--green)}
+.entry strong{font-size:21px}
+.pill{align-self:center;display:inline-block;background:var(--pill);color:#4a3a14;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+
+/* quiz */
+.count{display:block;text-align:center;font-weight:700;font-size:15px;color:var(--muted);margin-bottom:8px}
+progress{display:block;width:100%;height:10px;border:0;border-radius:999px;overflow:hidden;background:#e7e5da;margin-bottom:26px;-webkit-appearance:none;appearance:none}
+progress::-webkit-progress-bar{background:#e7e5da;border-radius:999px}
+progress::-webkit-progress-value{background:var(--green);border-radius:999px;transition:width .25s}
+progress::-moz-progress-bar{background:var(--green);border-radius:999px}
+.quiz h1{font-size:clamp(25px,6.6vw,30px);margin-bottom:8px}
+.hint{font-size:15px;margin-bottom:12px}
+.choices{margin-bottom:24px}
+
+/* browse */
+.search{position:relative;margin-bottom:6px}
+.search svg{position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--ink);pointer-events:none}
+.search input{display:block;width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px 48px 13px 48px;font-size:17px;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{border-color:var(--green)}
+.clear{position:absolute;right:6px;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:10px;background:none;color:var(--ink);display:grid;place-items:center}
+.clear svg{position:static;margin:0;width:20px;height:20px}
+.people{margin-bottom:24px}
+
+/* result */
+.result{text-align:center}
+.result .back{align-self:flex-start}
+.scene-art{width:112px;height:112px;margin:0 auto 16px;color:var(--green)}
+.result h1{margin:12px 0 4px}
+.ref{color:var(--muted);font-size:17px;margin:0}
+.why{font-size:14px;margin:8px 0 0}
+.result hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.question{font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.03em;margin:0 0 18px}
+details{text-align:left;border:1px solid var(--line);border-radius:14px;padding:0;margin-bottom:24px;background:#fff}
+summary{list-style:none;cursor:pointer;font-weight:650;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg) translate(-2px,-1px)}
+details ol{margin:0;padding:2px 18px 4px 40px;font-size:16px;line-height:1.75}
+details li{margin:8px 0}
+details li::marker{color:var(--muted);font-size:13px}
+details small{display:block;padding:0 16px 14px}
+
+/* reflect */
+.context{font-size:14px;margin-bottom:6px}
+.step{background:var(--wash);border-radius:14px;padding:14px 16px;margin-bottom:22px}
+form{flex:1;display:flex;flex-direction:column}
+label{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+textarea{display:block;width:100%;min-height:150px;margin:12px 0 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);padding:14px 16px;resize:vertical;line-height:1.6}
+textarea:focus{border-color:var(--green)}
+#save-status{min-height:1.6em;color:#9a3d22;font-size:15px;margin-bottom:16px}
+
+/* records */
+.records article{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px;background:#fff}
+.records article strong{font-size:17px}
+.records article .muted{font-size:14px;margin:2px 0 8px}
+.records article p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{text-align:center;padding:40px 0 8px}
+
+
+/* ── characters & motion ───────────────────────── */
+body{background:radial-gradient(900px 520px at -10% -12%,#fbf1d6 0,transparent 60%),radial-gradient(760px 520px at 112% 8%,#e4efe0 0,transparent 58%),var(--background);background-attachment:fixed}
+main{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 48px -30px rgba(23,58,41,.5)}
+.avatar{flex:none;display:block;width:46px;height:46px;border-radius:50%;background:var(--tint,#eef3ec);overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(36,64,47,.12)}
+.avatar svg{width:100%;height:100%}
+.cast{display:flex;justify-content:space-between;gap:6px;margin:-6px 0 8px}
+.cast .avatar{width:auto;height:auto;flex:1 1 0;max-width:48px;aspect-ratio:1;animation:hop 4.2s ease-in-out infinite;animation-delay:calc(var(--i) * .18s)}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-5px)}86%{transform:translateY(0)}}
+.pick{display:flex;align-items:center;gap:14px;padding:12px 56px 12px 14px}
+.tie .avatar,.pick .avatar{width:52px;height:52px}
+.context{display:flex;align-items:center;gap:10px}
+.context .avatar{width:34px;height:34px}
+.records article{display:flex;gap:14px;align-items:flex-start}
+.records article .avatar{width:44px;height:44px}
+.result .scene-art{width:184px;height:184px;margin:-6px auto 16px;padding:10px;border-radius:50%;background:var(--tint);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+main>*{animation:enter .38s ease-out both}
+main>*:nth-child(2){animation-delay:.03s}main>*:nth-child(3){animation-delay:.06s}main>*:nth-child(4){animation-delay:.09s}main>*:nth-child(5){animation-delay:.12s}main>*:nth-child(n+6){animation-delay:.15s}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result .scene-art{animation-delay:.05s}
+.choice:active,.primary:not(:disabled):active,.quiet:active{transform:scale(.985)}
+.entry:hover .art{transform:translateY(-3px)}.entry .art{transition:transform .2s}
+.ch .flame,.ch .pulse,.ch .twinkle,.ch .sway,.ch .swing,.ch .peek,.ch .wiggle{transform-box:fill-box}
+.scene-art .flame{transform-origin:50% 100%;animation:flicker 1.3s ease-in-out infinite}
+.scene-art .glow{animation:glow 3.2s ease-in-out infinite}
+.scene-art .rays{animation:glow 3.2s ease-in-out infinite reverse}
+.scene-art .pulse{transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
+.scene-art .twinkle{transform-origin:50% 50%;animation:twinkle 2.4s ease-in-out infinite}
+.scene-art .twinkle:nth-of-type(2n){animation-delay:.8s}
+.scene-art .tear{animation:tear 2.8s ease-in infinite}
+.scene-art .peek{transform-origin:50% 100%;animation:peek 5s ease-in-out infinite}
+.scene-art .wiggle{transform-origin:0 50%;animation:wiggle 1.6s ease-in-out infinite}
+.scene-art .bob{animation:bob 2.2s ease-in-out infinite}
+.scene-art .drift{animation:drift 4s ease-in-out infinite}
+.scene-art .flash{animation:flash 3s linear infinite}
+.scene-art .sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+.scene-art .swing{transform-origin:50% 0;animation:swing 1.1s ease-in-out infinite alternate}
+.scene-art .wave{transform-box:view-box;transform-origin:74px 54px;animation:wave 1.2s ease-in-out infinite alternate}
+@keyframes flicker{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.9,1.1) skewX(-4deg)}65%{transform:scale(1.06,.94) skewX(3deg)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(.97);opacity:.75}50%{transform:scale(1.03);opacity:1}}
+@keyframes twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1);opacity:1}}
+@keyframes tear{0%,30%{transform:translateY(0);opacity:0}40%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes peek{0%,55%,100%{transform:translateY(0)}65%,85%{transform:translateY(-4px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+@keyframes flash{0%,62%,100%{opacity:0}64%,70%{opacity:1}67%{opacity:.2}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+@media(min-width:520px){.shell{padding-top:28px}main{padding:36px 32px 28px;min-height:min(760px,calc(100dvh - 120px));flex:none}}
+.tie{display:flex;align-items:center;gap:14px;padding:12px 16px}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><strong>삶의 말씀</strong><button id="records" class="quiet" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>내 묵상</button></header>
+<main id="app" tabindex="-1"></main>
+</div>
+<script id="passages" type="application/json">{"jacob": [[22, "밤에 일어나 두 아내와 두 여종과 열 한 아들을 인도하여 얍복 나루를 건널쌔"], [23, "그들을 인도하여 시내를 건네며 그 소유도 건네고"], [24, "야곱은 홀로 남았더니 어떤 사람이 날이 새도록 야곱과 씨름하다가"], [25, "그 사람이 자기가 야곱을 이기지 못함을 보고 야곱의 환도뼈를 치매 야곱의 환도뼈가 그 사람과 씨름할 때에 위골되었더라"], [26, "그 사람이 가로되 날이 새려하니 나로 가게 하라 야곱이 가로되 당신이 내게 축복하지 아니하면 가게 하지 아니하겠나이다"], [27, "그 사람이 그에게 이르되 네 이름이 무엇이냐 그가 가로되 야곱이니이다"], [28, "그 사람이 가로되 네 이름을 다시는 야곱이라 부를 것이 아니요 이스라엘이라 부를 것이니 이는 네가 하나님과 사람으로 더불어 겨루어 이기었음이니라"], [29, "야곱이 청하여 가로되 당신의 이름을 고하소서 그 사람이 가로되 어찌 내 이름을 묻느냐 하고 거기서 야곱에게 축복한지라"], [30, "그러므로 야곱이 그곳 이름을 브니엘이라 하였으니 그가 이르기를 내가 하나님과 대면하여 보았으나 내 생명이 보전되었다 함이더라"], [31, "그가 브니엘을 지날 때에 해가 돋았고 그 환도뼈로 인하여 절었더라"], [32, "그 사람이 야곱의 환도뼈 큰 힘줄을 친고로 이스라엘 사람들이 지금까지 환도뼈 큰 힘줄을 먹지 아니하더라"]], "jabez": [[9, "야베스는 그 형제보다 존귀한 자라 그 어미가 이름하여 야베스라 하였으니 이는 내가 수고로이 낳았다 함이었더라"], [10, "야베스가 이스라엘 하나님께 아뢰어 가로되 원컨대 주께서 내게 복에 복을 더 하사 나의 지경을 넓히시고 주의 손으로 나를 도우사 나로 환난을 벗어나 근심이 없게 하옵소서 하였더니 하나님이 그 구하는 것을 허락하셨더라"]], "joseph": [[15, "요셉의 형제들이 그 아비가 죽었음을 보고 말하되 요셉이 혹시 우리를 미워하여 우리가 그에게 행한 모든 악을 다 갚지나 아니할까 하고"], [16, "요셉에게 말을 전하여 가로되 당신의 아버지가 돌아가시기 전에 명하여 이르시기를"], [17, "너희는 이같이 요셉에게 이르라 네 형들이 네게 악을 행하였을찌라도 이제 바라건대 그 허물과 죄를 용서하라 하셨다 하라 하셨나니 당신의 아버지의 하나님의 종들의 죄를 이제 용서하소서 하매 요셉이 그 말을 들을 때에 울었더라"], [18, "그 형들이 또 친히 와서 요셉의 앞에 엎드려 가로되 우리는 당신의 종이니이다"], [19, "요셉이 그들에게 이르되 두려워 마소서 내가 하나님을 대신하리이까"], [20, "당신들은 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사 오늘과 같이 만민의 생명을 구원하게 하시려 하셨나니"], [21, "당신들은 두려워 마소서 내가 당신들과 당신들의 자녀를 기르리이다 하고 그들을 간곡한 말로 위로하였더라"]], "daniel": [[6, "이에 총리들과 방백들이 모여 왕에게 나아가서 그에게 말하되 다리오왕이여 만세수를 하옵소서"], [7, "나라의 모든 총리와 수령과 방백과 모사와 관원이 의논하고 왕에게 한 율법을 세우며 한 금령을 정하실 것을 구하려 하였는데 왕이여 그것은 곧 이제부터 삼십일 동안에 누구든지 왕 외에 어느 신에게나 사람에게 무엇을 구하면 사자굴에 던져 넣기로 한 것이니이다"], [8, "그런즉 왕이여 원컨대 금령을 세우시고 그 조서에 어인을 찍어서 메대와 바사의 변개치 아니하는 규례를 따라 그것을 다시 고치지 못하게 하옵소서 하매"], [9, "이에 다리오왕이 조서에 어인을 찍어 금령을 내니라"], [10, "다니엘이 이 조서에 어인이 찍힌 것을 알고도 자기 집에 돌아가서는 그 방의 예루살렘으로 향하여 열린 창에서 전에 행하던대로 하루 세번씩 무릎을 꿇고 기도하며 그 하나님께 감사하였더라"]], "peter": [[15, "저희가 조반 먹은 후에 예수께서 시몬 베드로에게 이르시되 요한의 아들 시몬아 네가 이 사람들보다 나를 더 사랑하느냐 하시니 가로되 주여 그러하외다 내가 주를 사랑하는줄 주께서 아시나이다 가라사대 내 어린 양을 먹이라 하시고"], [16, "또 두번째 가라사대 요한의 아들 시몬아 네가 나를 사랑하느냐 하시니 가로되 주여 그러하외다 내가 주를 사랑하는줄 주께서 아시나이다 가라사대 내 양을 치라 하시고"], [17, "세번째 가라사대 요한의 아들 시몬아 네가 나를 사랑하느냐 하시니 주께서 세번째 네가 나를 사랑하느냐 하시므로 베드로가 근심하여 가로되 주여 모든 것을 아시오매 내가 주를 사랑하는 줄을 주께서 아시나이다 예수께서 가라사대 내 양을 먹이라"], [18, "내가 진실로 진실로 네게 이르노니 젊어서는 네가 스스로 띠 띠고 원하는 곳으로 다녔거니와 늙어서는 네 팔을 벌리리니 남이 네게 띠 띠우고 원치 아니하는 곳으로 데려가리라"], [19, "이 말씀을 하심은 베드로가 어떠한 죽음으로 하나님께 영광을 돌릴 것을 가리키심이러라 이 말씀을 하시고 베드로에게 이르시되 나를 따르라 하시니"]], "john": [[51, "예수께서 승천하실 기약이 차가매 예루살렘을 향하여 올라가기로 굳게 결심하시고"], [52, "사자들을 앞서 보내시매 저희가 가서 예수를 위하여 예비하려고 사마리아인의 한 촌에 들어갔더니"], [53, "예수께서 예루살렘을 향하여 가시는고로 저희가 받아 들이지 아니하는지라"], [54, "제자 야고보와 요한이 이를 보고 가로되 주여 우리가 불을 명하여 하늘로 좇아 내려 저희를 멸하라 하기를 원하시나이까"], [55, "예수께서 돌아보시며 꾸짖으시고"], [56, "함께 다른 촌으로 가시니라"]], "zacchaeus": [[1, "예수께서 여리고로 들어 지나가시더라"], [2, "삭개오라 이름하는 자가 있으니 세리장이요 또한 부자라"], [3, "저가 예수께서 어떠한 사람인가 하여 보고자 하되 키가 작고 사람이 많아 할 수 없어"], [4, "앞으로 달려가 보기 위하여 뽕나무에 올라가니 이는 예수께서 그리로 지나가시게 됨이러라"], [5, "예수께서 그곳에 이르사 우러러 보시고 이르시되 삭개오야 속히 내려오라 내가 오늘 네 집에 유하여야 하겠다 하시니"], [6, "급히 내려와 즐거워하며 영접하거늘"], [7, "뭇사람이 보고 수군거려 가로되 저가 죄인의 집에 유하러 들어갔도다 하더라"], [8, "삭개오가 서서 주께 여짜오되 주여 보시옵소서 내 소유의 절반을 가난한 자들에게 주겠사오며 만일 뉘 것을 토색한 일이 있으면 사배나 갚겠나이다"], [9, "예수께서 이르시되 오늘 구원이 이 집에 이르렀으니 이 사람도 아브라함의 자손임이로다"], [10, "인자의 온 것은 잃어버린 자를 찾아 구원하려 함이니라"]]}</script>
+<script>
+'use strict';
+const app = document.querySelector('#app');
+const passages = JSON.parse(document.querySelector('#passages').textContent);
+const art = {
+"jacob": "<svg class=\"ch ch-jacob\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g class=\"glow\"><circle cx=\"94\" cy=\"104\" r=\"16\" fill=\"#fbe6b0\" stroke=\"none\" opacity=\".7\"/></g><path d=\"M76 106a18 18 0 0 1 36 0\" fill=\"#f6cf74\" stroke=\"#e3a33b\"/><path class=\"rays\" d=\"M94 80v-6M80 86l-4-4M108 86l4-4\" stroke=\"#e3a33b\" stroke-width=\"2.2\"/><path d=\"M72 40V106\" stroke=\"#7d5a3c\" stroke-width=\"3.4\"/><path d=\"M68 40q4-7 8 0\" stroke=\"#7d5a3c\" stroke-width=\"3.4\"/><path d=\"M38 46Q34 48 33 58L30 104H62L59 58Q58 48 54 46Z\" fill=\"#d9c29b\"/><path d=\"M33 72H59\" stroke=\"#a5824f\" stroke-width=\"2.4\"/><path d=\"M56 54Q65 56 70 50\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M56 54Q65 56 70 50\" stroke=\"#d9c29b\" stroke-width=\"4.8\"/><circle cx=\"71\" cy=\"49\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M37 54Q30 64 36 72\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M37 54Q30 64 36 72\" stroke=\"#d9c29b\" stroke-width=\"4.8\"/><circle cx=\"37\" cy=\"72\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M27 68l-5-2M26 74h-6M28 80l-4 3\" stroke-width=\"1.6\"/><path d=\"M32 32Q30 46 34 52H58Q62 46 60 32Z\" fill=\"#b9865a\"/><circle cx=\"46\" cy=\"34\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M32.5 33C32.5 16 59.5 16 59.5 33Q46 27 32.5 33Z\" fill=\"#b9865a\"/><path d=\"M35 35Q34 52 46 53Q58 52 57 35Q55 41 50 41Q46 39.5 42 41Q37 41 35 35Z\" fill=\"#6e4a30\"/><path d=\"M39.7 33.3L42.7 34.5L39.7 35.7\" stroke-width=\"1.6\"/><path d=\"M52.3 33.3L49.3 34.5L52.3 35.7\" stroke-width=\"1.6\"/><path d=\"M39.2 31.4L43.7 29.8M52.8 31.4L48.3 29.8\" stroke-width=\"1.6\"/><rect x=\"42.4\" y=\"38.4\" width=\"7.2\" height=\"3.4\" rx=\"1.2\" fill=\"#fff\" stroke-width=\"1.4\"/><path d=\"M42.6 40.1H49.4\" stroke-width=\"1\"/><circle cx=\"38.8\" cy=\"38\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"53.2\" cy=\"38\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><path d=\"M62 22q-2.4 3.6 0 5 2.4-1.4 0-5z\" fill=\"#bfe0ee\" stroke=\"#5f9fbf\" stroke-width=\"1\"/><path d=\"M10 106H76\" stroke-width=\"1.8\"/></svg>",
+"jabez": "<svg class=\"ch ch-jabez\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g class=\"pulse\"><path d=\"M22 106a38 38 0 0 1 76 0\" stroke=\"#e3a33b\" stroke-dasharray=\"0.5 6\" stroke-width=\"2.4\"/><path d=\"M6 106a54 54 0 0 1 108 0\" stroke=\"#e3a33b\" stroke-dasharray=\"0.5 6\" stroke-width=\"2.4\" opacity=\".55\"/></g><path class=\"twinkle\" d=\"M20 26Q20 30 24 30Q20 30 20 34Q20 30 16 30Q20 30 20 26Z\" fill=\"#e3a33b\" stroke=\"none\"/><path class=\"twinkle\" d=\"M100 17Q100 22 105 22Q100 22 100 27Q100 22 95 22Q100 22 100 17Z\" fill=\"#e3a33b\" stroke=\"none\"/><path class=\"twinkle\" d=\"M96 49Q96 52 99 52Q96 52 96 55Q96 52 93 52Q96 52 96 49Z\" fill=\"#e3a33b\" stroke=\"none\"/><path d=\"M52 54Q48 56 47 66L44 104H76L73 66Q72 56 68 54Z\" fill=\"#c9dfc4\"/><path d=\"M47 76H73\" stroke=\"#7fa983\" stroke-width=\"2.4\"/><path d=\"M51 58Q42 48 39 34\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M51 58Q42 48 39 34\" stroke=\"#c9dfc4\" stroke-width=\"4.8\"/><circle cx=\"38\" cy=\"31\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M69 58Q78 48 81 34\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M69 58Q78 48 81 34\" stroke=\"#c9dfc4\" stroke-width=\"4.8\"/><circle cx=\"82\" cy=\"31\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M46 40Q44 54 48 60H72Q76 54 74 40Z\" fill=\"#e8d8b0\"/><circle cx=\"60\" cy=\"42\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M46.5 41C46.5 24 73.5 24 73.5 41Q60 35 46.5 41Z\" fill=\"#e8d8b0\"/><path d=\"M49 43Q48 60 60 61Q72 60 71 43Q69 49 64 49Q60 47.5 56 49Q51 49 49 43Z\" fill=\"#8a6a4a\"/><path d=\"M53.7 43.3Q55.7 40.7 57.7 43.3\" stroke-width=\"1.7\"/><path d=\"M62.3 43.3Q64.3 40.7 66.3 43.3\" stroke-width=\"1.7\"/><ellipse cx=\"60.0\" cy=\"48\" rx=\"1.8\" ry=\"2.2\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"52.8\" cy=\"46\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"67.2\" cy=\"46\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><path d=\"M10 106H110\" stroke-width=\"1.8\"/></svg>",
+"joseph": "<svg class=\"ch ch-joseph\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><defs><clipPath id=\"clip-joseph\"><path d=\"M52 48Q44 50 43 60L40 104H80L77 60Q76 50 68 48Z\"/></clipPath></defs><path d=\"M52 48Q44 50 43 60L40 104H80L77 60Q76 50 68 48Z\" fill=\"#f6e6bf\"/><g clip-path=\"url(#clip-joseph)\" stroke=\"none\"><rect x=\"30\" y=\"62\" width=\"60\" height=\"6\" fill=\"#d98b6a\"/><rect x=\"30\" y=\"74\" width=\"60\" height=\"6\" fill=\"#8fb59a\"/><rect x=\"30\" y=\"86\" width=\"60\" height=\"6\" fill=\"#e3a33b\"/><rect x=\"30\" y=\"98\" width=\"60\" height=\"6\" fill=\"#7fa3c9\"/></g><path d=\"M52 48Q44 50 43 60L40 104H80L77 60Q76 50 68 48Z\" fill=\"none\"/><path d=\"M49 54Q38 58 29 68\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M49 54Q38 58 29 68\" stroke=\"#f6e6bf\" stroke-width=\"4.8\"/><circle cx=\"27\" cy=\"69\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M71 54Q82 58 91 68\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M71 54Q82 58 91 68\" stroke=\"#f6e6bf\" stroke-width=\"4.8\"/><circle cx=\"93\" cy=\"69\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M50 49Q60 60 70 49\" stroke=\"#e3a33b\" stroke-width=\"4.4\"/><circle cx=\"60\" cy=\"56\" r=\"2.2\" fill=\"#3f8a9a\" stroke=\"none\"/><circle cx=\"60\" cy=\"36\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M48 37C47 20 73 20 72 37Q65 30 59 31Q54 32 48 37Z\" fill=\"#2f2420\"/><path d=\"M53.7 37.3Q55.7 34.7 57.7 37.3\" stroke-width=\"1.7\"/><path d=\"M62.3 37.3Q64.3 34.7 66.3 37.3\" stroke-width=\"1.7\"/><path d=\"M57.0 41Q60.0 43.6 63.0 41\" stroke-width=\"1.7\"/><circle cx=\"52.8\" cy=\"40\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"67.2\" cy=\"40\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><path class=\"tear\" d=\"M66.3 39q-2 3.4 0 4.6 2-1.2 0-4.6z\" fill=\"#a9d4ea\" stroke=\"#5f9fbf\" stroke-width=\"1\"/><path d=\"M48 26h24\" stroke=\"#e3a33b\" stroke-width=\"2.4\"/><path d=\"M10 106H110\" stroke-width=\"1.8\"/></svg>",
+"daniel": "<svg class=\"ch ch-daniel\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path class=\"glow\" d=\"M70 44L30 100H52L70 80Z\" fill=\"#fbe6b0\" stroke=\"none\" opacity=\".7\"/><path d=\"M70 86V40a16 16 0 0 1 32 0v46Z\" fill=\"#fdf1cf\"/><path d=\"M86 24v62M70 58h32\" stroke-width=\"1.6\"/><path d=\"M76 42a10 10 0 0 1 10-10\" stroke=\"#e3a33b\" stroke-width=\"2.2\"/><path d=\"M66 88h40\" stroke-width=\"2\"/><path d=\"M30 63Q24 76 26 92L22 104H58Q58 96 50 92L44 90Q46 76 44 63Z\" fill=\"#bcaedb\"/><path d=\"M42 68Q50 68 55 61\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M42 68Q50 68 55 61\" stroke=\"#bcaedb\" stroke-width=\"4.8\"/><circle cx=\"56\" cy=\"59\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M53 55l4 2-2 4\" stroke-width=\"1.2\"/><path d=\"M24 48Q22 62 26 68H50Q54 62 52 48Z\" fill=\"#e6e0cf\"/><circle cx=\"38\" cy=\"50\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M24.5 49C24.5 32 51.5 32 51.5 49Q38 43 24.5 49Z\" fill=\"#e6e0cf\"/><path d=\"M27 51Q26 68 38 69Q50 68 49 51Q47 57 42 57Q38 55.5 34 57Q29 57 27 51Z\" fill=\"#c9c2b6\"/><path d=\"M33.2 50.1Q35.2 52.3 37.2 50.1\" stroke-width=\"1.7\"/><path d=\"M41.8 50.1Q43.8 52.3 45.8 50.1\" stroke-width=\"1.7\"/><path d=\"M35.9 55Q38.9 57.6 41.9 55\" stroke-width=\"1.7\"/><circle cx=\"32.3\" cy=\"54\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"46.7\" cy=\"54\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><g class=\"peek\"><circle cx=\"100\" cy=\"100\" r=\"10\" fill=\"#e9a74c\"/><circle cx=\"100\" cy=\"101\" r=\"6.4\" fill=\"#f6cf86\" stroke-width=\"1.6\"/><circle cx=\"97.8\" cy=\"99.6\" r=\"1\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"102.2\" cy=\"99.6\" r=\"1\" fill=\"#24402f\" stroke=\"none\"/><path d=\"M99 102h2l-1 1.2z\" fill=\"#24402f\" stroke-width=\"1\"/><path d=\"M98 104q1 1 2 0 1 1 2 0\" stroke-width=\"1\"/></g><path d=\"M10 106H110\" stroke-width=\"1.8\"/></svg>",
+"peter": "<svg class=\"ch ch-peter\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M40 48Q35 50 34 60L31 104H65L62 60Q61 50 56 48Z\" fill=\"#b7cfdb\"/><path d=\"M34 74q14 4 28 0\" stroke=\"#8a6a4a\" stroke-width=\"2.6\"/><path d=\"M58 54Q68 54 72 44\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M58 54Q68 54 72 44\" stroke=\"#b7cfdb\" stroke-width=\"4.8\"/><circle cx=\"73\" cy=\"42\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><g class=\"wiggle\"><path d=\"M70 34q12-9 24 0-12 9-24 0z\" fill=\"#9cc4d8\"/><path d=\"M94 34l7-6v12z\" fill=\"#9cc4d8\"/><circle cx=\"76\" cy=\"33\" r=\"1.2\" fill=\"#24402f\" stroke=\"none\"/><path d=\"M81 30q2 4 0 8\" stroke-width=\"1.2\"/></g><circle cx=\"48\" cy=\"36\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M36 37C35 20 61 20 60 37Q53 30 47 31Q42 32 36 37Z\" fill=\"#3b2a20\"/><path d=\"M37 37Q36 54 48 55Q60 54 59 37Q57 43 52 43Q48 41.5 44 43Q39 43 37 37Z\" fill=\"#4a3526\"/><circle cx=\"44.7\" cy=\"36.5\" r=\"1.5\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"53.3\" cy=\"36.5\" r=\"1.5\" fill=\"#24402f\" stroke=\"none\"/><path d=\"M42.2 33.4L46.7 31.8M55.8 33.4L51.3 31.8\" stroke-width=\"1.6\"/><path d=\"M45.2 41.6q1.7-1.6 3.4 0t3.4 0\" stroke-width=\"1.6\"/><circle cx=\"41.8\" cy=\"40\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"56.2\" cy=\"40\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><path d=\"M38 54Q28 46 34 30\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M38 54Q28 46 34 30\" stroke=\"#b7cfdb\" stroke-width=\"4.8\"/><circle cx=\"35\" cy=\"28\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M86 104l18-6M86 98l18 6\" stroke=\"#7d5a3c\" stroke-width=\"3.2\"/><g transform=\"translate(95 99) scale(0.9)\"><g class=\"flame\"><path d=\"M0 0C-8 0-10-8-5-14-4-10-1-10 0-12 1-16 4-18 3-22 10-16 10-6 6-2 4 0 2 0 0 0Z\" fill=\"#f6b13c\" stroke=\"#c9741f\" stroke-width=\"1.6\"/><path d=\"M0-2C-3-2-4-6-1-9 0-7 2-7 2-9 4-6 3-3 0-2Z\" fill=\"#fde7a0\" stroke=\"none\"/></g></g><g class=\"bob\"><path d=\"M8 100a5 5 0 0 1 4-8 5 5 0 0 1 8-2 5 5 0 0 1 8 3 5 5 0 0 1 1 9 5 5 0 0 1-6 3H13a5 5 0 0 1-5-5z\" fill=\"#fff\"/><ellipse cx=\"9\" cy=\"94\" rx=\"3.6\" ry=\"4.4\" fill=\"#4a3f38\" stroke-width=\"1.4\"/><path d=\"M14 105v3M24 105v3\" stroke-width=\"1.8\"/></g><path d=\"M30 106H110\" stroke-width=\"1.8\"/></svg>",
+"john": "<svg class=\"ch ch-john\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g class=\"drift\"><path d=\"M74 26a8 8 0 0 1 8-10 11 11 0 0 1 20 2 7 7 0 0 1 4 13H78a6 6 0 0 1-4-5z\" fill=\"#dfe5ea\"/><path class=\"flash\" d=\"M92 32l-5 9h6l-5 10\" stroke=\"#e3a33b\" stroke-width=\"2.6\"/></g><path d=\"M42 52Q38 54 37 64L34 104H66L63 64Q62 54 58 52Z\" fill=\"#eebda4\"/><path d=\"M37 76H63\" stroke=\"#c98a6a\" stroke-width=\"2.4\"/><path d=\"M41 58Q33 66 39 75\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M41 58Q33 66 39 75\" stroke=\"#eebda4\" stroke-width=\"4.8\"/><circle cx=\"40\" cy=\"75\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M59 58Q68 56 71 44\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M59 58Q68 56 71 44\" stroke=\"#eebda4\" stroke-width=\"4.8\"/><rect x=\"67\" y=\"37\" width=\"9\" height=\"8\" rx=\"3.4\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><path d=\"M70 37v3M73 37v3\" stroke-width=\"1\"/><g transform=\"translate(71 34) scale(0.8)\"><g class=\"flame\"><path d=\"M0 0C-8 0-10-8-5-14-4-10-1-10 0-12 1-16 4-18 3-22 10-16 10-6 6-2 4 0 2 0 0 0Z\" fill=\"#f6b13c\" stroke=\"#c9741f\" stroke-width=\"1.6\"/><path d=\"M0-2C-3-2-4-6-1-9 0-7 2-7 2-9 4-6 3-3 0-2Z\" fill=\"#fde7a0\" stroke=\"none\"/></g></g><circle cx=\"50\" cy=\"40\" r=\"12\" fill=\"#ecc6a2\"/><path d=\"M38 41C37 24 63 24 62 41Q55 34 49 35Q44 36 38 41Z\" fill=\"#5a3b28\"/><circle cx=\"47.1\" cy=\"40.5\" r=\"1.5\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"55.699999999999996\" cy=\"40.5\" r=\"1.5\" fill=\"#24402f\" stroke=\"none\"/><path d=\"M44.6 36L49.1 37.6M58.199999999999996 36L53.699999999999996 37.6\" stroke-width=\"1.8\"/><path d=\"M47.84 46.8Q50.84 44.4 53.84 46.8\" stroke-width=\"1.8\"/><circle cx=\"44.199999999999996\" cy=\"44\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"58.6\" cy=\"44\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><path d=\"M34 30l-4-3M33 36h-5\" stroke=\"#d9634a\" stroke-width=\"1.8\"/><path d=\"M10 106H110\" stroke-width=\"1.8\"/></svg>",
+"zacchaeus": "<svg class=\"ch ch-zacchaeus\" viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"#24402f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M30 106q6-30 0-74M30 64q30-8 72-2M30 46q-8-10-18-14\" stroke=\"#7d5a3c\" stroke-width=\"4\"/><g class=\"sway\"><circle cx=\"16\" cy=\"28\" r=\"10\" fill=\"#a9cf9c\"/><circle cx=\"30\" cy=\"20\" r=\"12\" fill=\"#bcdcae\"/><circle cx=\"100\" cy=\"58\" r=\"9\" fill=\"#a9cf9c\"/><circle cx=\"44\" cy=\"30\" r=\"9\" fill=\"#a9cf9c\"/></g><g class=\"swing\"><path d=\"M62 64l-2 14M71 64l2 14\" stroke-width=\"2.4\"/><path d=\"M57 79h4M72 79h4\" stroke-width=\"3\"/></g><path d=\"M57 64q-2-12 3-16h12q5 4 3 16z\" fill=\"#f2cf72\"/><path d=\"M57 58h18\" stroke=\"#b5833a\" stroke-width=\"2\"/><path d=\"M58 54Q52 58 46 62\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M58 54Q52 58 46 62\" stroke=\"#f2cf72\" stroke-width=\"4.8\"/><circle cx=\"45\" cy=\"62\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/><g class=\"wave\"><path d=\"M74 54Q80 48 82 38\" stroke=\"#24402f\" stroke-width=\"9.2\"/><path d=\"M74 54Q80 48 82 38\" stroke=\"#f2cf72\" stroke-width=\"4.8\"/><circle cx=\"83\" cy=\"36\" r=\"3.3\" fill=\"#ecc6a2\" stroke-width=\"1.8\"/></g><circle cx=\"66\" cy=\"38\" r=\"11\" fill=\"#ecc6a2\"/><path d=\"M55 39C54 23 78 23 77 39Q71 32 65 33Q60 34 55 39Z\" fill=\"#3b2a20\"/><circle cx=\"60.7\" cy=\"38.5\" r=\"2\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"61.400000000000006\" cy=\"37.8\" r=\".6\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"69.3\" cy=\"38.5\" r=\"2\" fill=\"#24402f\" stroke=\"none\"/><circle cx=\"70.0\" cy=\"37.8\" r=\".6\" fill=\"#fff\" stroke=\"none\"/><path d=\"M61.800000000000004 42.6Q65.4 49 69.0 42.6Z\" fill=\"#24402f\" stroke-width=\"1.4\"/><path d=\"M63.800000000000004 45.6q1.6-1 3.2 0\" stroke=\"#ee9a82\" stroke-width=\"1.4\"/><circle cx=\"57.8\" cy=\"42\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><circle cx=\"72.2\" cy=\"42\" r=\"2.3\" fill=\"#ee9a82\" opacity=\".5\" stroke=\"none\"/><g class=\"coins\"><circle cx=\"86\" cy=\"92\" r=\"6\" fill=\"#f6cf74\" stroke=\"#e3a33b\"/><circle cx=\"98\" cy=\"99\" r=\"6\" fill=\"#f6cf74\" stroke=\"#e3a33b\"/><circle cx=\"84\" cy=\"102\" r=\"5\" fill=\"#f6cf74\" stroke=\"#e3a33b\"/><path d=\"M84 89v6M96 96v6\" stroke=\"#b5833a\" stroke-width=\"1.4\"/></g><path d=\"M56 106H110\" stroke-width=\"1.8\"/></svg>",
+"quiz": "<svg viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M60 104V24M49 35l11-11 11 11\" stroke=\"var(--gold,#e3a33b)\" stroke-width=\"3.2\"/><path d=\"M60 84q-2-22-34-36M24 38l2 10 10-2M60 84q2-22 34-36M96 38l-2 10-10-2\" stroke-width=\"3.2\"/></svg>",
+"browse": "<svg viewBox=\"0 0 120 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"26\" stroke-width=\"3.2\"/><path d=\"M71 71l24 24\" stroke-width=\"3.6\"/><path d=\"M38 46a16 16 0 0 1 12-10\" stroke=\"var(--gold,#e3a33b)\" stroke-width=\"3\"/></svg>"
+};
+const faces = {jacob:[46,37],jabez:[60,45],joseph:[60,39],daniel:[39,53],peter:[49,39],john:[50,43],zacchaeus:[66,41]};
+const avatar = key => `<span class="avatar" style="--tint:${tint[key]}">${art[key].replace('viewBox="0 0 120 120"', `viewBox="${faces[key][0] - 21} ${faces[key][1] - 21} 42 42"`)}</span>`;
+const tint = {"jacob": "#f7ead2", "jabez": "#e6f1e2", "joseph": "#f8edd2", "daniel": "#ece7f6", "peter": "#e3eef3", "john": "#f8e4da", "zacchaeus": "#f7efcf"};
+const svgIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ui = {
+  back: svgIcon('<path d="M20 12H5M11 5l-7 7 7 7"/>'),
+  search: svgIcon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>'),
+  clear: svgIcon('<path d="M6 6l12 12M18 6L6 18"/>'),
+  book: svgIcon('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>')
+};
+const people = {
+  jacob: {name:'야곱', scene:'홀로 남은 밤의 야곱', ref:'창세기 32:22–32', prompt:'내가 놓기 어려운 것은 무엇인가요?', step:'내가 책임질 수 있는 행동을 한 문장으로 적고, 그 일을 놓고 기도해 보세요.'},
+  jabez: {name:'야베스', scene:'하나님께 간절히 구한 야베스', ref:'역대상 4:9–10', prompt:'하나님께 솔직하게 아뢰고 싶은 소원은 무엇인가요?', step:'지금 마음에 가장 깊이 남은 소원을 기도 한 문장으로 적어 보세요.'},
+  joseph: {name:'요셉', scene:'형들을 안심시킨 요셉', ref:'창세기 50:15–21', prompt:'억울했던 일이 지금 내 선택에 어떤 영향을 주고 있나요?', step:'그 일에서 내가 오늘 선택할 수 있는 행동 하나를 적어 보세요.'},
+  daniel: {name:'다니엘', scene:'하던 대로 기도한 다니엘', ref:'다니엘 6:6–10', prompt:'부담이 있어도 지키고 싶은 신앙의 습관은 무엇인가요?', step:'이번 주에 그 습관을 지킬 시간과 장소를 정해 보세요.'},
+  peter: {name:'베드로', scene:'다시 사명을 받은 베드로', ref:'요한복음 21:15–19', prompt:'실패 이후 다시 맡아야 할 일이 있나요?', step:'잘못을 인정하거나 도움을 구할 수 있는 사람 한 명을 떠올려 보세요.'},
+  john: {name:'요한', scene:'함께 꾸중을 들은 요한', ref:'누가복음 9:51–56', prompt:'거절당했을 때 내 말과 행동은 상대에게 어떤 영향을 주나요?', step:'화가 났을 때 하고 싶었던 말과, 대신 할 수 있는 말을 각각 적어 보세요.'},
+  zacchaeus: {name:'삭개오', scene:'돌려주기로 한 삭개오', ref:'누가복음 19:1–10', prompt:'내가 바로잡고 싶은 일은 무엇인가요?', step:'미뤄 둔 약속이나 돌려주어야 할 것 하나를 떠올리고, 이번 주에 할 일을 정해 보세요.'}
+};
+const questions = [
+  ['일이 뜻대로 풀리지 않을 때, 나는 어떻게 하나요?', ['해결 방법부터 찾는다','jacob'],['기도하며 기다린다','jabez'],['오늘 맡은 일을 이어 간다','joseph']],
+  ['간절히 바라는 일이 있을 때, 내 마음은 어디에 머무나요?', ['하나님께 소원을 솔직히 말하고 싶다','jabez'],['결과를 놓아주기가 어렵다','jacob'],['내가 할 수 있는 일부터 하고 싶다','daniel']],
+  ['억울했던 일이 떠오르면, 무엇이 가장 마음에 걸리나요?', ['그 일이 지금의 관계에도 영향을 준다','joseph'],['상대에게 강하게 따지고 싶다','john'],['내가 바로잡을 부분도 떠오른다','zacchaeus']],
+  ['아무도 알아주지 않는 자리에서 나는 어떻게 하나요?', ['작은 책임이라도 이어 간다','joseph'],['기도하는 시간을 지키려 한다','daniel'],['내 노력이 인정받기를 바란다','jacob']],
+  ['믿음이나 양심을 지키면 손해를 볼 것 같을 때 어떻게 하나요?', ['평소 지켜 온 원칙을 따른다','daniel'],['주변 눈치를 보다가 물러선다','peter'],['내가 취한 이익을 돌아본다','zacchaeus']],
+  ['잘못이나 실패를 돌아볼 때, 어떤 응답이 떠오르나요?', ['솔직히 인정하고 다시 시작하고 싶다','peter'],['피했던 관계에서 내 책임을 살피고 싶다','jacob'],['구체적으로 갚거나 바로잡고 싶다','zacchaeus']],
+  ['내가 속한 공동체가 거절당하면 어떻게 반응하나요?', ['상대에게 강한 말로 맞서고 싶다','john'],['내 소속을 밝히는 게 조심스러워진다','peter'],['평소 하던 기도와 생활을 이어 간다','daniel']],
+  ['피하고 싶은 관계를 떠올리면 무엇이 가장 필요한가요?', ['두려움을 인정하고 내가 먼저 내딛을 한 걸음','jacob'],['지난 상처를 다시 바라볼 여유','joseph'],['상대에게 줄 수 있는 온유한 말','john']],
+  ['최근 하나님께 어떤 기도를 가장 자주 드리나요?', ['간절한 소원을 들어 달라고 기도한다','jabez'],['흔들려도 믿음을 지키게 해 달라고 기도한다','daniel'],['다시 시작할 기회를 달라고 기도한다','peter']],
+  ['이번 주 하나님 앞에서 어떤 선택을 하고 싶나요?', ['미뤄 둔 잘못이나 약속을 바로잡고 싶다','zacchaeus'],['거친 반응을 돌아보고 말을 바꾸고 싶다','john'],['힘든 상황에서도 맡은 일을 계속하고 싶다','joseph'],['말하지 못한 소원을 하나님께 아뢰고 싶다','jabez']]
+];
+const storageKey = 'life-scripture-reflections-v1';
+let answers = [], index = 0, selected = '', mode = '', draft = '';
+
+function screen(markup, kind) {
+  app.className = kind;
+  app.innerHTML = markup;
+  app.focus();
+}
+const back = `<button type="button" class="back" data-action="back" aria-label="이전">${ui.back}</button>`;
+function home() {
+  screen(`<h1>어떤 이야기를<br>만나고 싶나요?</h1>
+    <div class="cast" aria-hidden="true">${Object.keys(people).map((key, i) => avatar(key).replace('class="avatar"', `class="avatar" style="--i:${i};--tint:${tint[key]}"`)).join('')}</div>
+    <button type="button" class="choice entry" data-action="quiz"><span class="art">${art.quiz}</span><strong>나와 닮은 인물 찾기</strong><span class="pill">10문항으로 시작</span></button>
+    <button type="button" class="choice entry" data-action="browse"><span class="art">${art.browse}</span><strong>닮고 싶은 인물 고르기</strong><span class="pill">이름으로 찾아보기</span></button>`, 'home');
+}
+function quiz() {
+  const [question, ...options] = questions[index];
+  options.push(['잘 모르겠어요','']);
+  screen(`${back}<span class="count">${index + 1} / ${questions.length}</span><progress aria-label="질문 진행률" max="${questions.length}" value="${index + 1}"></progress>
+    <h1>${question}</h1><p class="muted hint">최근 실제 행동에 가까운 답을 골라 보세요.</p>
+    <div class="choices" role="group" aria-label="응답 선택">${options.map(([label,key], option) => `<button type="button" class="choice option" data-action="answer" data-key="${key}" data-option="${option}" aria-pressed="${answers[index]?.option === option}">${label}</button>`).join('')}</div>
+    <button type="button" class="primary" data-action="next" ${answers[index] ? '' : 'disabled'}>${index === questions.length - 1 ? '성경 장면 보기' : '다음'}</button>`, 'quiz');
+}
+function browse() {
+  screen(`${back}<h1>닮고 싶은 인물</h1>
+    <div class="search">${ui.search}<label for="search" class="sr-only">인물 이름</label><input id="search" type="search" placeholder="예: 삭개오" autocomplete="off"><button type="button" class="clear" data-action="clear" aria-label="검색어 지우기" hidden>${ui.clear}</button></div>
+    <div id="matches" class="people" role="group" aria-label="인물 선택">${Object.entries(people).map(([key,p]) => `<button type="button" class="choice pick" data-action="choose" data-key="${key}" aria-pressed="${selected === key}">${avatar(key)}<span><strong>${p.name}</strong><small>${p.ref}</small></span></button>`).join('')}</div>
+    <p id="no-match" class="muted" hidden>검색 결과가 없어요.</p>
+    <button type="button" class="primary" data-action="result" ${selected ? '' : 'disabled'}>이 인물로 묵상하기</button>`, 'browse');
+}
+function choose(group, button) {
+  for (const option of group.querySelectorAll('[aria-pressed]')) {
+    option.setAttribute('aria-pressed', String(option === button));
+  }
+}
+function score() {
+  const points = new Map();
+  for (const {key} of answers.filter(Boolean)) {
+    if (key) points.set(key, (points.get(key) || 0) + 1);
+  }
+  const top = Math.max(0,...points.values());
+  const closest = [...points].filter(([,total]) => total === top).map(([key]) => key);
+  if (closest.length === 1) {
+    selected = closest[0];
+    result();
+    return;
+  }
+  if (!closest.length) {
+    mode = 'browse';
+    browse();
+    return;
+  }
+  screen(`${back}<h1>비슷한 장면이 있어요</h1><p class="muted">지금 더 묵상하고 싶은 장면을 골라 보세요.</p>
+    <div class="people">${closest.map(key => `<button type="button" class="choice tie" data-action="tie" data-key="${key}">${avatar(key)}<span><strong>${people[key].scene}</strong><small>${people[key].ref}</small></span></button>`).join('')}</div>`, 'browse');
+}
+function result() {
+  const p = people[selected];
+  const heading = mode === 'quiz' ? '내 삶과 닮은 장면' : '내가 닮고 싶은 장면';
+  const why = mode === 'quiz' ? `<p class="muted why">이 장면과 연결된 응답이 10문항 중 ${answers.filter(a => a?.key === selected).length}개 있었어요.</p>` : '';
+  screen(`${back}<div class="scene-art" style="--tint:${tint[selected]}">${art[selected]}</div><span class="pill">${heading}</span><h1>${p.scene}</h1>
+    <p class="ref">${p.ref}</p>${why}<hr>
+    <p class="question">${p.prompt}</p>
+    <details><summary>개역한글 본문 읽기</summary><ol start="${passages[selected][0][0]}">${passages[selected].map(([,text]) => `<li>${escapeHTML(text)}</li>`).join('')}</ol><small class="muted">성경전서 개역한글판 · 대한성서공회 (1961)</small></details>
+    <button type="button" class="primary" data-action="reflect">이번 주 한 걸음 정하기</button>`, 'result');
+}
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+}
+function reflect() {
+  const p = people[selected];
+  screen(`${back}<p class="muted context">${avatar(selected)}<span>${p.scene} · ${p.ref}</span></p><h1>이번 주, 한 걸음</h1><p class="step">${p.step}</p>
+    <form id="reflection"><label for="note">하나님 앞에서 어떤 선택을 하겠어요?</label><textarea id="note" maxlength="1500" required placeholder="이번 주에 할 수 있는 일을 적어 보세요.">${escapeHTML(draft)}</textarea>
+    <p id="save-status" role="status"></p><button class="primary">실천 기록 저장</button></form>`, 'reflect');
+}
+function entries() {
+  return JSON.parse(localStorage.getItem(storageKey) || '[]');
+}
+function records() {
+  let cards;
+  try {
+    cards = entries().map(item => {
+      const key = Object.keys(people).find(k => people[k].scene === item.scene);
+      return `<article>${key ? avatar(key) : ''}<div><strong>${escapeHTML(item.scene)}</strong><p class="muted">${escapeHTML(item.date)}</p><p>${escapeHTML(item.note)}</p></div></article>`;
+    }).join('');
+  } catch {
+    cards = '<p>이 브라우저에서 저장한 기록을 읽을 수 없어요.</p>';
+  }
+  screen(`<button type="button" class="back" data-action="home" aria-label="시작 화면">${ui.back}</button><h1>내 묵상</h1>
+    <p class="muted">묵상은 이 브라우저에 저장돼요.</p>${cards || '<p class="muted empty">아직 저장한 묵상이 없어요.</p>'}`, 'records');
+}
+document.querySelector('#records').addEventListener('click', records);
+app.addEventListener('input', event => {
+  if (event.target.id === 'note') draft = event.target.value;
+  if (event.target.id !== 'search') return;
+  const query = event.target.value.trim();
+  app.querySelector('[data-action="clear"]').hidden = !event.target.value;
+  const options = [...app.querySelectorAll('[data-action="choose"]')];
+  for (const option of options) option.hidden = !people[option.dataset.key].name.includes(query);
+  if (!options.some(option => !option.hidden && option.dataset.key === selected)) {
+    selected = '';
+    for (const option of options) option.setAttribute('aria-pressed','false');
+    app.querySelector('[data-action="result"]').disabled = true;
+  }
+  app.querySelector('#no-match').hidden = options.some(option => !option.hidden);
+});
+app.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const {action,key,option} = button.dataset;
+  switch (action) {
+    case 'home': home(); break;
+    case 'quiz': mode = 'quiz'; answers = []; index = 0; selected = ''; draft = ''; quiz(); break;
+    case 'browse': mode = 'browse'; selected = ''; draft = ''; browse(); break;
+    case 'answer':
+      answers[index] = {key, option:Number(option)};
+      choose(button.parentElement,button);
+      app.querySelector('[data-action="next"]').disabled = false;
+      break;
+    case 'next':
+      if (index === questions.length - 1) score();
+      else { index++; quiz(); }
+      break;
+    case 'choose':
+      selected = key;
+      choose(button.parentElement,button);
+      app.querySelector('[data-action="result"]').disabled = false;
+      break;
+    case 'clear': {
+      const search = app.querySelector('#search');
+      search.value = '';
+      search.dispatchEvent(new Event('input', {bubbles:true}));
+      search.focus();
+      break;
+    }
+    case 'tie': selected = key; result(); break;
+    case 'result': result(); break;
+    case 'reflect': reflect(); break;
+    case 'back':
+      if (app.querySelector('#reflection')) result();
+      else if (app.querySelector('progress') && index > 0) { index--; quiz(); }
+      else if (mode === 'quiz' && !app.querySelector('progress')) quiz();
+      else if (mode === 'browse' && !app.querySelector('#search')) browse();
+      else home();
+      break;
+  }
+});
+app.addEventListener('submit', event => {
+  event.preventDefault();
+  const note = draft.trim();
+  const status = app.querySelector('#save-status');
+  if (!note) {
+    status.textContent = '실천할 일을 한 문장으로 적어 주세요.';
+    return;
+  }
+  try {
+    const date = new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium'}).format(new Date());
+    localStorage.setItem(storageKey, JSON.stringify([{scene:people[selected].scene,date,note}, ...entries()]));
+    draft = '';
+    records();
+  } catch {
+    status.textContent = '이 브라우저에 기록을 저장할 수 없어요. 작성한 문장은 이 화면에 남아 있어요.';
+  }
+});
+home();
+</script>
+</body>
+</html>
